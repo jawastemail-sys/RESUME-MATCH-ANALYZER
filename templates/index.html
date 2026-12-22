@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare your resume with a job description and discover skills and keyword gaps.">
+  <title>Resume Match Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">R</span><span>resume<span class="brand-light">match</span></span></a>
+    <span class="top-pill"><span class="pulse"></span> CAREER TOOLKIT</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> MAKE EVERY APPLICATION COUNT</div>
+      <h1>Your next role.<br><span class="gradient-text">A better match.</span></h1>
+      <p class="hero-copy">See how your resume stacks up against a job description. Get a match score, spot missing skills, and make your next application more intentional.</p>
+    </section>
+
+    <section class="workspace">
+      <form id="analyze-form" class="input-panel">
+        <div class="panel-heading">
+          <div><span class="step">01</span><h2>Bring your details</h2></div>
+          <span class="private-note"><span class="lock">⌑</span> Processed locally</span>
+        </div>
+
+        <label class="field-label" for="resume">YOUR RESUME <span>PDF, DOCX or TXT · Max 8 MB</span></label>
+        <label class="upload-zone" id="drop-zone" for="resume">
+          <input type="file" id="resume" name="resume" accept=".pdf,.docx,.txt" required>
+          <span class="upload-icon">↑</span>
+          <strong id="upload-title">Drop your resume here</strong>
+          <span id="upload-subtitle">or <em>browse files</em> from your device</span>
+          <span class="file-types">PDF <i>·</i> DOCX <i>·</i> TXT</span>
+        </label>
+
+        <div class="label-row">
+          <label class="field-label" for="job_description">JOB DESCRIPTION</label>
+          <span class="character-count" id="char-count">0 characters</span>
+        </div>
+        <textarea id="job_description" name="job_description" placeholder="Paste the job description here. Include the responsibilities, requirements, and skills..." required></textarea>
+        <button class="analyze-button" type="submit"><span>Analyze my match</span><span class="button-arrow">↗</span></button>
+        <p class="privacy-copy">Your resume is analyzed for this request and the temporary upload is deleted afterwards.</p>
+      </form>
+
+      <section class="results-panel" id="results-panel" aria-live="polite">
+        <div class="empty-state" id="empty-state">
+          <div class="orbit-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-core">✳</div><span class="orbit-dot dot-a"></span><span class="orbit-dot dot-b"></span></div>
+          <span class="empty-kicker">YOUR INSIGHT SPACE</span>
+          <h2>Clarity starts<br>with a comparison.</h2>
+          <p>Upload your resume and add a job description. Your results will appear here.</p>
+          <div class="empty-checks"><span>✦ Match score</span><span>✦ Skill gaps</span><span>✦ Actionable tips</span></div>
+        </div>
+        <div id="loading-state" class="loading-state hidden"><div class="loader"></div><h2>Finding your fit...</h2><p>Comparing skills, keywords, and experience language.</p></div>
+        <div id="error-state" class="error-state hidden" role="alert"></div>
+        <div id="result-content" class="result-content hidden">
+          <div class="result-top"><div><span class="result-kicker">YOUR ANALYSIS</span><h2>Match report</h2><p id="result-filename"></p></div><button id="reset-button" class="reset-button" type="button">↻ New analysis</button></div>
+          <div class="score-card">
+            <div class="score-ring" id="score-ring"><div><strong id="score-number">0</strong><span> MATCH</span></div></div>
+            <div class="score-copy"><span class="score-label">OVERALL COMPATIBILITY</span><h3 id="verdict">—</h3><p id="summary"></p></div>
+          </div>
+          <div class="metric-grid">
+            <div class="metric"><span>TEXT SIMILARITY</span><strong id="text-score">0%</strong></div>
+            <div class="metric"><span>SKILL COVERAGE</span><strong id="skill-score">0%</strong></div>
+          </div>
+          <div class="result-section"><div class="section-title"><h3>Skill alignment</h3><span id="skill-count"></span></div><div class="skill-columns"><div><span class="skill-heading good">✓ MATCHED</span><div id="matched-skills" class="chips"></div></div><div><span class="skill-heading missing">＋ TO DEVELOP</span><div id="missing-skills" class="chips"></div></div></div></div>
+          <div class="result-section"><div class="section-title"><h3>Ways to improve</h3><span>YOUR NEXT STEPS</span></div><ul id="suggestions" class="suggestions"></ul></div>
+          <p class="disclaimer">This score is an estimate based on text similarity and a built-in skill vocabulary. It is not a hiring decision or a measure of your ability. Review suggestions for accuracy before editing your resume.</p>
+        </div>
+      </section>
+    </section>
+    <footer><span>RESUME MATCH ANALYZER</span><span>BUILT FOR YOUR NEXT CHAPTER <b>✳</b></span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
